@@ -1,0 +1,115 @@
+.board-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg-primary);
+}
+
+.board-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  height: 58px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.board-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.board-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.board-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.connection-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transition: background 0.3s ease;
+}
+
+.connection-dot.connected {
+  background: var(--success);
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.5);
+}
+
+.connection-dot.disconnected {
+  background: var(--warning);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.board-content {
+  flex: 1;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 20px;
+}
+
+.columns-wrapper {
+  display: flex;
+  gap: 16px;
+  height: 100%;
+  align-items: flex-start;
+  min-width: max-content;
+}
+
+.add-column-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--column-radius);
+  background: rgba(255,255,255,0.04);
+  border: 1px dashed var(--border-light);
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  height: fit-content;
+  min-width: 200px;
+  justify-content: center;
+}
+
+.add-column-btn:hover {
+  background: var(--accent-light);
+  border-color: var(--accent);
+  color: #a78bfa;
+}
+
+.add-column-form {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--column-radius);
+  padding: 14px;
+  min-width: 240px;
+  height: fit-content;
+}
+
+.drag-overlay-card {
+  transform: rotate(3deg);
+  opacity: 0.95;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 30px rgba(124, 58, 237, 0.3);
+}
